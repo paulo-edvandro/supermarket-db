@@ -4,6 +4,8 @@ UNIFOR · dupla · entrega e apresentação em **03/12/2026 pelo AVA**. Banco re
 
 Comece por [VALIDACAO](docs/VALIDACAO.md) para saber o que foi realmente executado. O [contrato](docs/CONTRATO_BANCO.md) e a [mensagem para o colega](docs/TAREFAS_DUPLA.md) permitem desenvolvimento independente. DER, modelo lógico, normalização e DDL definitivos ainda pertencem ao colega.
 
+**Carga FULL executada com o DDL provisório: 10.000.000 de itens persistidos e integridade aprovada.** SMALL e MEDIUM também foram executados. Isso não substitui a integração e validação do DDL definitivo do colega.
+
 ## Preparação (PowerShell, na raiz)
 
 Java 17+ e Maven 3.9.x. MySQL >= 8.0.18 (CHECK e EXPLAIN ANALYZE); preferir 8.4 LTS em novas instalações. Ambiente encontrado: Java 17 e MySQL 8.0.46. O script de build procura Maven no PATH ou no cache wrapper existente, sem instalar globalmente.

@@ -1,0 +1,143 @@
+Perfil=FULL seed=20261203 batchSales=500 heapMaxMiB=128
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_full
+Cadastros confirmados: 10 � INSERT INTO filial
+Cadastros confirmados: 500 � INSERT INTO funcionario
+Cadastros confirmados: 100000 � INSERT INTO cliente
+Cadastros confirmados: 30 � INSERT INTO categoria
+Cadastros confirmados: 200 � INSERT INTO fornecedor
+Cadastros confirmados: 5000 � INSERT INTO produto
+Cadastros confirmados: 50000 � INSERT INTO estoque
+Confirmadas 10.000/1.000.000 vendas; 100.000 itens; 42,33 s
+Confirmadas 20.000/1.000.000 vendas; 200.000 itens; 54,98 s
+Confirmadas 30.000/1.000.000 vendas; 300.000 itens; 74,52 s
+Confirmadas 40.000/1.000.000 vendas; 400.000 itens; 89,68 s
+Confirmadas 50.000/1.000.000 vendas; 500.000 itens; 100,85 s
+Confirmadas 60.000/1.000.000 vendas; 600.000 itens; 111,35 s
+Confirmadas 70.000/1.000.000 vendas; 700.000 itens; 120,69 s
+Confirmadas 80.000/1.000.000 vendas; 800.000 itens; 131,06 s
+Confirmadas 90.000/1.000.000 vendas; 900.000 itens; 149,27 s
+Confirmadas 100.000/1.000.000 vendas; 1.000.000 itens; 163,72 s
+Confirmadas 110.000/1.000.000 vendas; 1.100.000 itens; 175,63 s
+Confirmadas 120.000/1.000.000 vendas; 1.200.000 itens; 185,11 s
+Confirmadas 130.000/1.000.000 vendas; 1.300.000 itens; 195,59 s
+Confirmadas 140.000/1.000.000 vendas; 1.400.000 itens; 214,04 s
+Confirmadas 150.000/1.000.000 vendas; 1.500.000 itens; 230,17 s
+Confirmadas 160.000/1.000.000 vendas; 1.600.000 itens; 249,20 s
+Confirmadas 170.000/1.000.000 vendas; 1.700.000 itens; 275,37 s
+Confirmadas 180.000/1.000.000 vendas; 1.800.000 itens; 292,51 s
+Confirmadas 190.000/1.000.000 vendas; 1.900.000 itens; 307,81 s
+Confirmadas 200.000/1.000.000 vendas; 2.000.000 itens; 329,12 s
+Confirmadas 210.000/1.000.000 vendas; 2.100.000 itens; 341,56 s
+Confirmadas 220.000/1.000.000 vendas; 2.200.000 itens; 359,59 s
+Confirmadas 230.000/1.000.000 vendas; 2.300.000 itens; 380,60 s
+Confirmadas 240.000/1.000.000 vendas; 2.400.000 itens; 408,99 s
+Confirmadas 250.000/1.000.000 vendas; 2.500.000 itens; 444,60 s
+Confirmadas 260.000/1.000.000 vendas; 2.600.000 itens; 474,81 s
+Confirmadas 270.000/1.000.000 vendas; 2.700.000 itens; 508,43 s
+Confirmadas 280.000/1.000.000 vendas; 2.800.000 itens; 522,48 s
+Confirmadas 290.000/1.000.000 vendas; 2.900.000 itens; 534,58 s
+Confirmadas 300.000/1.000.000 vendas; 3.000.000 itens; 554,76 s
+Confirmadas 310.000/1.000.000 vendas; 3.100.000 itens; 571,64 s
+Confirmadas 320.000/1.000.000 vendas; 3.200.000 itens; 587,38 s
+Confirmadas 330.000/1.000.000 vendas; 3.300.000 itens; 608,88 s
+Confirmadas 340.000/1.000.000 vendas; 3.400.000 itens; 621,71 s
+Confirmadas 350.000/1.000.000 vendas; 3.500.000 itens; 638,91 s
+Confirmadas 360.000/1.000.000 vendas; 3.600.000 itens; 652,79 s
+Confirmadas 370.000/1.000.000 vendas; 3.700.000 itens; 683,23 s
+Confirmadas 380.000/1.000.000 vendas; 3.800.000 itens; 699,40 s
+Confirmadas 390.000/1.000.000 vendas; 3.900.000 itens; 716,69 s
+Confirmadas 400.000/1.000.000 vendas; 4.000.000 itens; 738,22 s
+Confirmadas 410.000/1.000.000 vendas; 4.100.000 itens; 751,01 s
+Confirmadas 420.000/1.000.000 vendas; 4.200.000 itens; 765,99 s
+Confirmadas 430.000/1.000.000 vendas; 4.300.000 itens; 780,31 s
+Confirmadas 440.000/1.000.000 vendas; 4.400.000 itens; 793,86 s
+Confirmadas 450.000/1.000.000 vendas; 4.500.000 itens; 814,85 s
+Confirmadas 460.000/1.000.000 vendas; 4.600.000 itens; 828,78 s
+Confirmadas 470.000/1.000.000 vendas; 4.700.000 itens; 845,49 s
+Confirmadas 480.000/1.000.000 vendas; 4.800.000 itens; 860,69 s
+Confirmadas 490.000/1.000.000 vendas; 4.900.000 itens; 874,79 s
+Confirmadas 500.000/1.000.000 vendas; 5.000.000 itens; 891,51 s
+Confirmadas 510.000/1.000.000 vendas; 5.100.000 itens; 907,47 s
+Confirmadas 520.000/1.000.000 vendas; 5.200.000 itens; 926,13 s
+Confirmadas 530.000/1.000.000 vendas; 5.300.000 itens; 948,43 s
+Confirmadas 540.000/1.000.000 vendas; 5.400.000 itens; 964,66 s
+Confirmadas 550.000/1.000.000 vendas; 5.500.000 itens; 978,24 s
+Confirmadas 560.000/1.000.000 vendas; 5.600.000 itens; 998,06 s
+Confirmadas 570.000/1.000.000 vendas; 5.700.000 itens; 1018,93 s
+Confirmadas 580.000/1.000.000 vendas; 5.800.000 itens; 1040,65 s
+Confirmadas 590.000/1.000.000 vendas; 5.900.000 itens; 1061,12 s
+Confirmadas 600.000/1.000.000 vendas; 6.000.000 itens; 1080,21 s
+Confirmadas 610.000/1.000.000 vendas; 6.100.000 itens; 1108,75 s
+Confirmadas 620.000/1.000.000 vendas; 6.200.000 itens; 1126,29 s
+Confirmadas 630.000/1.000.000 vendas; 6.300.000 itens; 1141,63 s
+Confirmadas 640.000/1.000.000 vendas; 6.400.000 itens; 1159,08 s
+Confirmadas 650.000/1.000.000 vendas; 6.500.000 itens; 1180,41 s
+Confirmadas 660.000/1.000.000 vendas; 6.600.000 itens; 1197,26 s
+Confirmadas 670.000/1.000.000 vendas; 6.700.000 itens; 1212,73 s
+Confirmadas 680.000/1.000.000 vendas; 6.800.000 itens; 1253,94 s
+Confirmadas 690.000/1.000.000 vendas; 6.900.000 itens; 1270,63 s
+Confirmadas 700.000/1.000.000 vendas; 7.000.000 itens; 1285,03 s
+Confirmadas 710.000/1.000.000 vendas; 7.100.000 itens; 1298,85 s
+Confirmadas 720.000/1.000.000 vendas; 7.200.000 itens; 1315,19 s
+Confirmadas 730.000/1.000.000 vendas; 7.300.000 itens; 1331,67 s
+Confirmadas 740.000/1.000.000 vendas; 7.400.000 itens; 1348,12 s
+Confirmadas 750.000/1.000.000 vendas; 7.500.000 itens; 1365,18 s
+Confirmadas 760.000/1.000.000 vendas; 7.600.000 itens; 1381,54 s
+Confirmadas 770.000/1.000.000 vendas; 7.700.000 itens; 1397,10 s
+Confirmadas 780.000/1.000.000 vendas; 7.800.000 itens; 1412,10 s
+Confirmadas 790.000/1.000.000 vendas; 7.900.000 itens; 1430,41 s
+Confirmadas 800.000/1.000.000 vendas; 8.000.000 itens; 1456,71 s
+Confirmadas 810.000/1.000.000 vendas; 8.100.000 itens; 1474,80 s
+Confirmadas 820.000/1.000.000 vendas; 8.200.000 itens; 1494,82 s
+Confirmadas 830.000/1.000.000 vendas; 8.300.000 itens; 1512,50 s
+Confirmadas 840.000/1.000.000 vendas; 8.400.000 itens; 1529,15 s
+Confirmadas 850.000/1.000.000 vendas; 8.500.000 itens; 1550,59 s
+Confirmadas 860.000/1.000.000 vendas; 8.600.000 itens; 1569,71 s
+Confirmadas 870.000/1.000.000 vendas; 8.700.000 itens; 1588,95 s
+Confirmadas 880.000/1.000.000 vendas; 8.800.000 itens; 1617,86 s
+Confirmadas 890.000/1.000.000 vendas; 8.900.000 itens; 1637,00 s
+Confirmadas 900.000/1.000.000 vendas; 9.000.000 itens; 1658,58 s
+Confirmadas 910.000/1.000.000 vendas; 9.100.000 itens; 1681,81 s
+Confirmadas 920.000/1.000.000 vendas; 9.200.000 itens; 2394,17 s
+Confirmadas 930.000/1.000.000 vendas; 9.300.000 itens; 2423,63 s
+Confirmadas 940.000/1.000.000 vendas; 9.400.000 itens; 2446,06 s
+Confirmadas 950.000/1.000.000 vendas; 9.500.000 itens; 2479,26 s
+Confirmadas 960.000/1.000.000 vendas; 9.600.000 itens; 2501,66 s
+Confirmadas 970.000/1.000.000 vendas; 9.700.000 itens; 2521,63 s
+Confirmadas 980.000/1.000.000 vendas; 9.800.000 itens; 2544,37 s
+Confirmadas 990.000/1.000.000 vendas; 9.900.000 itens; 2564,55 s
+Confirmadas 1.000.000/1.000.000 vendas; 10.000.000 itens; 2585,66 s
+Carga concluida em 2586,040 s
+COUNT filial=10 esperado=10
+COUNT funcionario=500 esperado=500
+COUNT cliente=100000 esperado=100000
+COUNT categoria=30 esperado=30
+COUNT fornecedor=200 esperado=200
+COUNT produto=5000 esperado=5000
+COUNT estoque=50000 esperado=50000
+COUNT venda=1000000 esperado=1000000
+COUNT item_venda=10000000 esperado=10000000
+COUNT pagamento=1000000 esperado=1000000
+numero_tabelas_incorreto=0
+orfaos_funcionario_id_filial=0
+orfaos_produto_id_categoria=0
+orfaos_produto_id_fornecedor=0
+orfaos_estoque_id_produto=0
+orfaos_estoque_id_filial=0
+orfaos_venda_id_cliente=0
+orfaos_venda_id_funcionario=0
+orfaos_item_venda_id_venda=0
+orfaos_item_venda_id_produto=0
+orfaos_pagamento_id_venda=0
+duplicatas_estoque=0
+duplicatas_item=0
+estoque_negativo=0
+itens_invalidos=0
+precos_invalidos=0
+salarios_invalidos=0
+pagamentos_invalidos=0
+vendas_sem_itens=0
+vendas_sem_pagamentos=0
+totais_divergentes=0
+itens_sem_estoque_filial=0
+VALIDACAO APROVADA: contagens e regras verificadas

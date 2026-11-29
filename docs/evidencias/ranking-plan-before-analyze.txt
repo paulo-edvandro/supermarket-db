@@ -1,0 +1,8 @@
+EXPLAIN
+-> Limit: 10 row(s)
+    -> Sort: unidades DESC, limit input to 10 row(s) per chunk
+        -> Table scan on <temporary>
+            -> Aggregate using temporary table
+                -> Nested loop inner join  (cost=27644 rows=77454)
+                    -> Table scan on p  (cost=535 rows=5123)
+                    -> Index lookup on i using id_produto (id_produto=p.id_produto)  (cost=3.78 rows=15.1)

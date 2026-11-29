@@ -1,0 +1,8 @@
+Perfil=SMALL seed=20261203 batchSales=500 heapMaxMiB=64
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_small
+java.exe : Falha SQL: SQLState=null codigo=0. Init recusado: banco contem objetos. Nenhum objeto removido.
+No linha:2 caractere:318
++ ... oadCode" }; & java -Xmx64m -jar $jar init SMALL > evidencias/repeat-i ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Falha SQL: SQLS...bjeto removido.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError

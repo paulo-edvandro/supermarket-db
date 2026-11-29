@@ -30,7 +30,7 @@ replay_pid*
 target/
 .tools/
 .m2-local/
-evidencias/
+/evidencias/
 .local-mysql/
 *.sql.gz
 *.dump

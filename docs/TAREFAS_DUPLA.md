@@ -20,6 +20,8 @@ Dependências: 01 → 02 → 03; 04 usa contrato e provisório, sem depender da 
 
 Remoto encontrado: https://github.com/paulo-edvandro/supermarket-db. Não criar outro repositório. Verificar visibilidade privada nas configurações do GitHub; não foi alterada. Branch sugerida de índices: `feature/database-indexes`; nesta entrega o código integrado fica em `feature/data-generator`, com commits separados.
 
+Os commits desta implementação são locais. Para o colega receber o contrato agora, envie os arquivos correspondentes diretamente; para acesso pela branch no GitHub, é necessário autorizar e realizar o push posteriormente. Não presumir que os arquivos locais já estão no remoto. Nunca enviar `.env.isolated`, `.env` ou `.local-mysql/`.
+
 Após instalar/autenticar GitHub CLI e autorizar a publicação, executar da raiz (PowerShell):
 
 ```powershell

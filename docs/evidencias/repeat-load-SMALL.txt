@@ -1,0 +1,8 @@
+Perfil=SMALL seed=20261203 batchSales=500 heapMaxMiB=64
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_small
+java.exe : Falha SQL: SQLState=null codigo=0. Carga recusada: tabela filial nao vazia. Nenhum dado foi apagado.
+No linha:2 caractere:101
++ ... 1.0.0.jar'; & java -Xmx64m -jar $jar load SMALL > evidencias/repeat-l ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Falha SQL: SQLS...do foi apagado.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError

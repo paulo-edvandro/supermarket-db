@@ -1,0 +1,6 @@
+Perfil=FULL seed=20261203 batchSales=500 heapMaxMiB=128
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_full
+Destino exclusivo e tabelas vazias confirmados: supermarket_av3_full
+Espaco livre no disco do projeto (NAO necessariamente do MySQL)=89568149504
+servidor=Paulo | porta=3307 | datadir=C:\Users\Paulo edvandro rocha\supermarket-db\.local-mysql\data\ | max_packet=67108864 | buffer_pool=67108864 | fk_checks=1
+Revisar disco do datadir, RAM livre e janela de execucao; reservar margem inicial de 15 GiB (estimativa, nao medicao). Nenhuma carga iniciada.

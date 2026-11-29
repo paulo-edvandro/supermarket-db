@@ -17,6 +17,11 @@ UNIFOR, Ambiente de Dados, dupla, entrega e apresentação em 03/12/2026 pelo AV
 - [x] Scripts de consultas, índices e integridade.
 - [x] Issues preparadas, sem publicação.
 - [x] Material didático e declaração de IA.
+- [x] SMALL e MEDIUM executados e validados no MySQL isolado.
+- [x] FULL executado: 10.000.000 de itens, contagens e 22 verificações aprovadas.
+- [x] Testes JUnit e rejeições reais de constraints no SMALL aprovados.
+- [x] Três índices criados e comparação before/after medida nos três perfis, incluindo regressão observada no histórico de cliente FULL.
+- [x] Onze consultas finais executadas nos três perfis; gargalo de agregação global diagnosticado e corrigido.
 - [ ] Aprovação conjunta do contrato.
 - [ ] DER, modelo lógico, normalização e DDL definitivos.
 - [ ] Integração e teste do DDL definitivo.

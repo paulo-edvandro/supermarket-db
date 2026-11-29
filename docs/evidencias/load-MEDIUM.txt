@@ -1,0 +1,44 @@
+Perfil=MEDIUM seed=20261203 batchSales=500 heapMaxMiB=128
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_medium
+Cadastros confirmados: 10 � INSERT INTO filial
+Cadastros confirmados: 500 � INSERT INTO funcionario
+Cadastros confirmados: 10000 � INSERT INTO cliente
+Cadastros confirmados: 30 � INSERT INTO categoria
+Cadastros confirmados: 200 � INSERT INTO fornecedor
+Cadastros confirmados: 5000 � INSERT INTO produto
+Cadastros confirmados: 50000 � INSERT INTO estoque
+Confirmadas 10.000/10.000 vendas; 100.000 itens; 23,55 s
+Carga concluida em 23,647 s
+COUNT filial=10 esperado=10
+COUNT funcionario=500 esperado=500
+COUNT cliente=10000 esperado=10000
+COUNT categoria=30 esperado=30
+COUNT fornecedor=200 esperado=200
+COUNT produto=5000 esperado=5000
+COUNT estoque=50000 esperado=50000
+COUNT venda=10000 esperado=10000
+COUNT item_venda=100000 esperado=100000
+COUNT pagamento=10000 esperado=10000
+numero_tabelas_incorreto=0
+orfaos_funcionario_id_filial=0
+orfaos_produto_id_categoria=0
+orfaos_produto_id_fornecedor=0
+orfaos_estoque_id_produto=0
+orfaos_estoque_id_filial=0
+orfaos_venda_id_cliente=0
+orfaos_venda_id_funcionario=0
+orfaos_item_venda_id_venda=0
+orfaos_item_venda_id_produto=0
+orfaos_pagamento_id_venda=0
+duplicatas_estoque=0
+duplicatas_item=0
+estoque_negativo=0
+itens_invalidos=0
+precos_invalidos=0
+salarios_invalidos=0
+pagamentos_invalidos=0
+vendas_sem_itens=0
+vendas_sem_pagamentos=0
+totais_divergentes=0
+itens_sem_estoque_filial=0
+VALIDACAO APROVADA: contagens e regras verificadas

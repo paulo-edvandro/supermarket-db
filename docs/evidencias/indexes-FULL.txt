@@ -1,0 +1,5 @@
+Perfil=FULL seed=20261203 batchSales=500 heapMaxMiB=128
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_full
+Indice criado: idx_venda_data
+Indice criado: idx_venda_cliente_data
+Indice criado: idx_venda_funcionario_data

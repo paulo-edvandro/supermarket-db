@@ -1,0 +1,84 @@
+Perfil=FULL seed=20261203 batchSales=500 heapMaxMiB=128
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_full
+COUNT filial=10 esperado=10
+COUNT funcionario=500 esperado=500
+COUNT cliente=100000 esperado=100000
+COUNT categoria=30 esperado=30
+COUNT fornecedor=200 esperado=200
+COUNT produto=5000 esperado=5000
+COUNT estoque=50000 esperado=50000
+COUNT venda=1000000 esperado=1000000
+COUNT item_venda=10000000 esperado=10000000
+COUNT pagamento=1000000 esperado=1000000
+Benchmark fase=before inicio=2026-11-29T17:06:27.628564300Z
+SHOW INDEX FROM filial
+Table=filial | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_filial | Collation=A | Cardinality=10 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=filial | Non_unique=0 | Key_name=cnpj | Seq_in_index=1 | Column_name=cnpj | Collation=A | Cardinality=10 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM funcionario
+Table=funcionario | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_funcionario | Collation=A | Cardinality=500 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=funcionario | Non_unique=0 | Key_name=cpf | Seq_in_index=1 | Column_name=cpf | Collation=A | Cardinality=500 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=funcionario | Non_unique=1 | Key_name=id_filial | Seq_in_index=1 | Column_name=id_filial | Collation=A | Cardinality=10 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM cliente
+Table=cliente | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_cliente | Collation=A | Cardinality=99778 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=cliente | Non_unique=0 | Key_name=cpf | Seq_in_index=1 | Column_name=cpf | Collation=A | Cardinality=99778 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM categoria
+Table=categoria | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_categoria | Collation=A | Cardinality=30 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=categoria | Non_unique=0 | Key_name=nome | Seq_in_index=1 | Column_name=nome | Collation=A | Cardinality=30 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM fornecedor
+Table=fornecedor | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_fornecedor | Collation=A | Cardinality=200 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=fornecedor | Non_unique=0 | Key_name=cnpj | Seq_in_index=1 | Column_name=cnpj | Collation=A | Cardinality=200 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM produto
+Table=produto | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_produto | Collation=A | Cardinality=5123 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=produto | Non_unique=0 | Key_name=codigo_barras | Seq_in_index=1 | Column_name=codigo_barras | Collation=A | Cardinality=5000 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=produto | Non_unique=1 | Key_name=id_categoria | Seq_in_index=1 | Column_name=id_categoria | Collation=A | Cardinality=30 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=produto | Non_unique=1 | Key_name=id_fornecedor | Seq_in_index=1 | Column_name=id_fornecedor | Collation=A | Cardinality=200 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM estoque
+Table=estoque | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_produto | Collation=A | Cardinality=5016 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=estoque | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=2 | Column_name=id_filial | Collation=A | Cardinality=50160 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=estoque | Non_unique=1 | Key_name=id_filial | Seq_in_index=1 | Column_name=id_filial | Collation=A | Cardinality=9 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM venda
+Table=venda | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_venda | Collation=A | Cardinality=997665 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=venda | Non_unique=1 | Key_name=id_cliente | Seq_in_index=1 | Column_name=id_cliente | Collation=A | Cardinality=94134 | Sub_part=null | Packed=null | Null=YES | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=venda | Non_unique=1 | Key_name=id_funcionario | Seq_in_index=1 | Column_name=id_funcionario | Collation=A | Cardinality=475 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM item_venda
+Table=item_venda | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_venda | Collation=A | Cardinality=7917 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=item_venda | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=2 | Column_name=id_produto | Collation=A | Cardinality=77137 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=item_venda | Non_unique=1 | Key_name=id_produto | Seq_in_index=1 | Column_name=id_produto | Collation=A | Cardinality=5102 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SHOW INDEX FROM pagamento
+Table=pagamento | Non_unique=0 | Key_name=PRIMARY | Seq_in_index=1 | Column_name=id_pagamento | Collation=A | Cardinality=935555 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+Table=pagamento | Non_unique=1 | Key_name=id_venda | Seq_in_index=1 | Column_name=id_venda | Collation=A | Cardinality=937560 | Sub_part=null | Packed=null | Null= | Index_type=BTREE | Comment= | Index_comment= | Visible=YES | Expression=null
+SQL=SELECT COUNT(*) FROM venda WHERE data_hora >= '2026-06-01' AND data_hora < '2026-06-02'
+id=1 | select_type=SIMPLE | table=venda | partitions=null | type=ALL | possible_keys=null | key=null | key_len=null | ref=null | rows=997665 | filtered=11.11 | Extra=Using where
+EXPLAIN=-> Aggregate: count(0)  (cost=112264 rows=1) (actual time=2582..2582 rows=1 loops=1)
+    -> Filter: ((venda.data_hora >= TIMESTAMP'2026-06-01 00:00:00') and (venda.data_hora < TIMESTAMP'2026-06-02 00:00:00'))  (cost=101181 rows=110829) (actual time=9.23..2579 rows=2738 loops=1)
+        -> Table scan on venda  (cost=101181 rows=997665) (actual time=9.09..2317 rows=1e+6 loops=1)
+
+warmup repeticao=0 linhas=1 ms=771,458
+measure repeticao=1 linhas=1 ms=580,876
+measure repeticao=2 linhas=1 ms=549,965
+measure repeticao=3 linhas=1 ms=674,062
+measure repeticao=4 linhas=1 ms=1080,726
+measure repeticao=5 linhas=1 ms=655,401
+SQL=SELECT id_venda,data_hora FROM venda WHERE id_cliente=1 ORDER BY data_hora
+id=1 | select_type=SIMPLE | table=venda | partitions=null | type=ref | possible_keys=id_cliente | key=id_cliente | key_len=5 | ref=const | rows=6 | filtered=100.0 | Extra=Using filesort
+EXPLAIN=-> Sort: venda.data_hora  (cost=2.1 rows=6) (actual time=3.42..3.42 rows=6 loops=1)
+    -> Index lookup on venda using id_cliente (id_cliente=1)  (cost=2.1 rows=6) (actual time=3.27..3.32 rows=6 loops=1)
+
+warmup repeticao=0 linhas=6 ms=7,693
+measure repeticao=1 linhas=6 ms=4,950
+measure repeticao=2 linhas=6 ms=3,361
+measure repeticao=3 linhas=6 ms=3,300
+measure repeticao=4 linhas=6 ms=3,705
+measure repeticao=5 linhas=6 ms=3,966
+SQL=SELECT COUNT(*) FROM venda WHERE id_funcionario=1 AND data_hora >= '2026-06-01' AND data_hora < '2026-07-01'
+id=1 | select_type=SIMPLE | table=venda | partitions=null | type=ref | possible_keys=id_funcionario | key=id_funcionario | key_len=4 | ref=const | rows=2024 | filtered=11.11 | Extra=Using where
+EXPLAIN=-> Aggregate: count(0)  (cost=551 rows=1) (actual time=107..107 rows=1 loops=1)
+    -> Filter: ((venda.data_hora >= TIMESTAMP'2026-06-01 00:00:00') and (venda.data_hora < TIMESTAMP'2026-07-01 00:00:00'))  (cost=528 rows=225) (actual time=32.4..107 rows=149 loops=1)
+        -> Index lookup on venda using id_funcionario (id_funcionario=1)  (cost=528 rows=2024) (actual time=32.4..106 rows=2024 loops=1)
+
+warmup repeticao=0 linhas=1 ms=23,155
+measure repeticao=1 linhas=1 ms=29,402
+measure repeticao=2 linhas=1 ms=36,520
+measure repeticao=3 linhas=1 ms=34,481
+measure repeticao=4 linhas=1 ms=59,602
+measure repeticao=5 linhas=1 ms=110,246
