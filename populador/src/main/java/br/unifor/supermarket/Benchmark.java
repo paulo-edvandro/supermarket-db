@@ -35,7 +35,9 @@ public final class Benchmark {
     public static void run(Connection c, Profile p, String phase) throws Exception {
         if(!phase.equals("before") && !phase.equals("after")) throw new IllegalArgumentException("Use before ou after");
         if(indexCount(c)!=(phase.equals("before")?0:3)) throw new SQLException("Indices nao correspondem a fase "+phase);
-        Validator.validate(c,p);
+        // A auditoria integral e feita por load/validate. Medicoes conferem contagens
+        // sem repetir todos os joins de integridade sobre dez milhoes de itens.
+        Validator.checkCounts(c,p);
         System.out.println("Benchmark fase="+phase+" inicio="+java.time.Instant.now());
         try(Statement st=c.createStatement()) {
             st.execute("ANALYZE TABLE venda");

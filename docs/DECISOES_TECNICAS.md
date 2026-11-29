@@ -56,6 +56,8 @@ Ranking e faturamento globais leem muitos itens; um índice não elimina a soma.
 
 Benchmark executa mesmos três SELECTs antes/depois, ANALYZE TABLE, SHOW INDEX, EXPLAIN, EXPLAIN ANALYZE, aquecimento e cinco amostras. before exige ausência dos três índices; after exige presença. Mesmos dados/perfil/seed/commit, sem escritores concorrentes. Comparar medianas, preservando amostras.
 
+O benchmark verifica as dez contagens e as tabelas esperadas. A auditoria completa das 22 regras ocorre ao final de load e no comando validate; não é repetida a cada medição. Executar benchmark somente depois de carga validada e sem modificações externas nos dados. Contagens iguais, isoladamente, não provam todas as regras de negócio.
+
 EXPLAIN ANALYZE executa consultas e aquece cache. São medições aquecidas, não de cache frio. Tempo JDBC inclui consumo dos resultados e comunicação; plano mostra medições do servidor. Sistema operacional, concorrência e construção de índices interferem. SMALL testa funcionalidade, não ganho representativo de escala. Não comparar custo estimado como tempo real.
 
 ## Recursos FULL
