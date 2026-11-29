@@ -60,6 +60,16 @@ O benchmark verifica as dez contagens e as tabelas esperadas. A auditoria comple
 
 EXPLAIN ANALYZE executa consultas e aquece cache. São medições aquecidas, não de cache frio. Tempo JDBC inclui consumo dos resultados e comunicação; plano mostra medições do servidor. Sistema operacional, concorrência e construção de índices interferem. SMALL testa funcionalidade, não ganho representativo de escala. Não comparar custo estimado como tempo real.
 
+## Consultas globais: gargalo encontrado no FULL
+
+O ranking original juntava produto a todos os itens antes de agrupar. No FULL, EXPLAIN mostrou nested loop com busca pelo índice FK de produto, que não contém quantidade. Isso exige buscar os registros completos e provoca leituras dispersas. A consulta permaneceu ativa por mais de 210 segundos na observação e foi interrompida sem resultado final; não há tempo total de referência para ela.
+
+ANALYZE TABLE atualizou estatísticas das dez tabelas, mas não mudou esse formato do plano. Estatísticas são estimativas: mesmo depois de atualizadas não substituem COUNT(*).
+
+A versão final soma os itens antes de buscar os dez produtos vencedores. `USE INDEX (PRIMARY)` favorece leitura sequencial dos registros completos nessa agregação global. EXPLAIN ANALYZE observou 10.000.000 linhas lidas, 5.000 grupos, dez buscas de nomes e cerca de 33,387 s totais. É uma amostra real, não comparação de medianas com a versão interrompida. Não há novo índice: o hint é específico dessa consulta e deve ser reavaliado se volume, servidor ou índices mudarem. Não copiar a estratégia para consultas seletivas de um único produto.
+
+Faturamentos também agregam antes dos joins: por venda para filial, por produto para categoria. Reduzem repetições na busca dos cadastros e conservam a mesma soma exata. Ranking e faturamentos das versões original/final foram comparados em SMALL e MEDIUM e coincidiram. As consultas finais estão em sql/03-consultas.sql; os três SELECTs do benchmark de índices não foram alterados por essa revisão.
+
 ## Recursos FULL
 
 Volume C: tinha aproximadamente 93,36 GB livres na inspeção inicial; isso não é tamanho estimado do banco. Preflight confirma @@datadir, servidor, porta e banco vazio. Conferir disco do datadir e RAM disponível. Margem inicial recomendada: 15 GiB para dados, índices, temporários e logs; é estimativa operacional, não requisito do professor ou medição. Rever conforme MEDIUM e binlogs. Não alterar parâmetros globais do serviço existente.
