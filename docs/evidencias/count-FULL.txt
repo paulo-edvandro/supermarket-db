@@ -1,0 +1,32 @@
+--------------
+SELECT DATABASE() AS banco, VERSION() AS versao, @@port AS porta
+--------------
+
++----------------------+--------+-------+
+| banco                | versao | porta |
++----------------------+--------+-------+
+| supermarket_av3_full | 8.0.46 |  3307 |
++----------------------+--------+-------+
+--------------
+SELECT COUNT(*) FROM item_venda
+--------------
+
++----------+
+| COUNT(*) |
++----------+
+| 10000000 |
++----------+
+--------------
+SHOW INDEX FROM venda
+--------------
+
++-------+------------+----------------------------+--------------+----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table | Non_unique | Key_name                   | Seq_in_index | Column_name    | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++-------+------------+----------------------------+--------------+----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| venda |          0 | PRIMARY                    |            1 | id_venda       | A         |      998369 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| venda |          1 | idx_venda_data             |            1 | data_hora      | A         |      983952 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| venda |          1 | idx_venda_cliente_data     |            1 | id_cliente     | A         |      100103 |     NULL |   NULL | YES  | BTREE      |         |               | YES     | NULL       |
+| venda |          1 | idx_venda_cliente_data     |            2 | data_hora      | A         |      995212 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| venda |          1 | idx_venda_funcionario_data |            1 | id_funcionario | A         |         501 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| venda |          1 | idx_venda_funcionario_data |            2 | data_hora      | A         |      998369 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++-------+------------+----------------------------+--------------+----------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+

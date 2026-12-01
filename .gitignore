@@ -22,3 +22,15 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Configuracao local e saidas reproduziveis
+.env
+.env.*
+!.env.example
+target/
+.tools/
+.m2-local/
+/evidencias/
+.local-mysql/
+*.sql.gz
+*.dump

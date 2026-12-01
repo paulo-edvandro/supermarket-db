@@ -1,0 +1,12 @@
+EXPLAIN
+-> Sort: r.unidades DESC, p.id_produto  (actual time=33387..33387 rows=10 loops=1)
+    -> Stream results  (cost=5.34 rows=0) (actual time=33382..33386 rows=10 loops=1)
+        -> Nested loop inner join  (cost=5.34 rows=0) (actual time=33380..33384 rows=10 loops=1)
+            -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=33378..33378 rows=10 loops=1)
+                -> Materialize  (cost=0..0 rows=0) (actual time=33378..33378 rows=10 loops=1)
+                    -> Limit: 10 row(s)  (actual time=33375..33375 rows=10 loops=1)
+                        -> Sort: unidades DESC, item_venda.id_produto, limit input to 10 row(s) per chunk  (actual time=33375..33375 rows=10 loops=1)
+                            -> Table scan on <temporary>  (actual time=33361..33362 rows=5000 loops=1)
+                                -> Aggregate using temporary table  (actual time=33361..33361 rows=5000 loops=1)
+                                    -> Table scan on item_venda  (cost=885073 rows=8.53e+6) (actual time=88.2..23819 rows=10e+6 loops=1)
+            -> Single-row index lookup on p using PRIMARY (id_produto=r.id_produto)  (cost=0.294 rows=1) (actual time=0.652..0.653 rows=1 loops=10)

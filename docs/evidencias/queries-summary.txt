@@ -1,0 +1,123 @@
+Consultas finais: java -Xmx128m -jar populador/target/supermarket-populador-1.0.0.jar queries PERFIL
+SMALL, MEDIUM e FULL: codigo de saida 0; 11 instrucoes SQL por perfil.
+Ranking e faturamentos SMALL/MEDIUM comparados aos logs originais: identicos.
+Perfil=SMALL; total filiais=108548.33; total categorias=108548.33; IGUAIS
+id_produto=45 | nome=Produto 45 | unidades=101
+id_produto=7 | nome=Produto 7 | unidades=94
+id_produto=27 | nome=Produto 27 | unidades=84
+id_produto=26 | nome=Produto 26 | unidades=79
+id_produto=40 | nome=Produto 40 | unidades=78
+id_produto=6 | nome=Produto 6 | unidades=77
+id_produto=4 | nome=Produto 4 | unidades=75
+id_produto=19 | nome=Produto 19 | unidades=73
+id_produto=3 | nome=Produto 3 | unidades=71
+id_produto=20 | nome=Produto 20 | unidades=70
+id_filial=1 | nome=Filial 1 | faturamento=49371.00
+id_filial=2 | nome=Filial 2 | faturamento=59177.33
+nome=Categoria 1 | faturamento=19594.54
+nome=Categoria 2 | faturamento=20070.76
+nome=Categoria 3 | faturamento=21386.97
+nome=Categoria 4 | faturamento=21844.93
+nome=Categoria 5 | faturamento=25651.13
+Perfil=MEDIUM; total filiais=45146170.77; total categorias=45146170.77; IGUAIS
+id_produto=484 | nome=Produto 484 | unidades=123
+id_produto=3439 | nome=Produto 3439 | unidades=115
+id_produto=2680 | nome=Produto 2680 | unidades=114
+id_produto=2980 | nome=Produto 2980 | unidades=112
+id_produto=3008 | nome=Produto 3008 | unidades=112
+id_produto=4363 | nome=Produto 4363 | unidades=110
+id_produto=585 | nome=Produto 585 | unidades=108
+id_produto=2468 | nome=Produto 2468 | unidades=107
+id_produto=3801 | nome=Produto 3801 | unidades=107
+id_produto=816 | nome=Produto 816 | unidades=106
+id_filial=1 | nome=Filial 1 | faturamento=4327868.08
+id_filial=2 | nome=Filial 2 | faturamento=4568209.66
+id_filial=3 | nome=Filial 3 | faturamento=4379987.34
+id_filial=4 | nome=Filial 4 | faturamento=4548701.48
+id_filial=5 | nome=Filial 5 | faturamento=4488197.54
+id_filial=6 | nome=Filial 6 | faturamento=4630802.28
+id_filial=7 | nome=Filial 7 | faturamento=4543229.80
+id_filial=8 | nome=Filial 8 | faturamento=4477637.06
+id_filial=9 | nome=Filial 9 | faturamento=4690361.87
+id_filial=10 | nome=Filial 10 | faturamento=4491175.66
+nome=Categoria 1 | faturamento=1498507.46
+nome=Categoria 10 | faturamento=1541495.79
+nome=Categoria 11 | faturamento=1507360.23
+nome=Categoria 12 | faturamento=1523989.57
+nome=Categoria 13 | faturamento=1500692.73
+nome=Categoria 14 | faturamento=1453080.51
+nome=Categoria 15 | faturamento=1541820.29
+nome=Categoria 16 | faturamento=1523761.35
+nome=Categoria 17 | faturamento=1480875.18
+nome=Categoria 18 | faturamento=1499387.29
+nome=Categoria 19 | faturamento=1490033.09
+nome=Categoria 2 | faturamento=1443809.40
+nome=Categoria 20 | faturamento=1483983.09
+nome=Categoria 21 | faturamento=1535852.80
+nome=Categoria 22 | faturamento=1498997.29
+nome=Categoria 23 | faturamento=1522420.08
+nome=Categoria 24 | faturamento=1448541.72
+nome=Categoria 25 | faturamento=1488712.75
+nome=Categoria 26 | faturamento=1533586.65
+nome=Categoria 27 | faturamento=1519564.09
+nome=Categoria 28 | faturamento=1506694.08
+nome=Categoria 29 | faturamento=1510517.22
+nome=Categoria 3 | faturamento=1486151.89
+nome=Categoria 30 | faturamento=1504610.24
+nome=Categoria 4 | faturamento=1500322.97
+nome=Categoria 5 | faturamento=1441174.56
+nome=Categoria 6 | faturamento=1508362.42
+nome=Categoria 7 | faturamento=1546504.29
+nome=Categoria 8 | faturamento=1544190.22
+nome=Categoria 9 | faturamento=1561171.52
+Perfil=FULL; total filiais=4509103371.40; total categorias=4509103371.40; IGUAIS
+id_produto=3934 | nome=Produto 3934 | unidades=6536
+id_produto=2860 | nome=Produto 2860 | unidades=6519
+id_produto=3453 | nome=Produto 3453 | unidades=6515
+id_produto=4904 | nome=Produto 4904 | unidades=6498
+id_produto=3228 | nome=Produto 3228 | unidades=6492
+id_produto=1911 | nome=Produto 1911 | unidades=6490
+id_produto=2647 | nome=Produto 2647 | unidades=6490
+id_produto=2071 | nome=Produto 2071 | unidades=6465
+id_produto=4812 | nome=Produto 4812 | unidades=6465
+id_produto=4312 | nome=Produto 4312 | unidades=6464
+id_filial=1 | nome=Filial 1 | faturamento=450905501.23
+id_filial=2 | nome=Filial 2 | faturamento=449827674.10
+id_filial=3 | nome=Filial 3 | faturamento=450037136.79
+id_filial=4 | nome=Filial 4 | faturamento=450322469.29
+id_filial=5 | nome=Filial 5 | faturamento=450902382.98
+id_filial=6 | nome=Filial 6 | faturamento=451299895.63
+id_filial=7 | nome=Filial 7 | faturamento=452718174.70
+id_filial=8 | nome=Filial 8 | faturamento=449799964.25
+id_filial=9 | nome=Filial 9 | faturamento=449459637.67
+id_filial=10 | nome=Filial 10 | faturamento=453830534.76
+nome=Categoria 1 | faturamento=150761960.94
+nome=Categoria 10 | faturamento=150462264.55
+nome=Categoria 11 | faturamento=150971180.29
+nome=Categoria 12 | faturamento=149309260.24
+nome=Categoria 13 | faturamento=150799072.62
+nome=Categoria 14 | faturamento=152487215.03
+nome=Categoria 15 | faturamento=149737996.53
+nome=Categoria 16 | faturamento=151232441.15
+nome=Categoria 17 | faturamento=152870273.11
+nome=Categoria 18 | faturamento=148821654.24
+nome=Categoria 19 | faturamento=149658690.92
+nome=Categoria 2 | faturamento=151953642.81
+nome=Categoria 20 | faturamento=150887533.48
+nome=Categoria 21 | faturamento=147263494.77
+nome=Categoria 22 | faturamento=148988889.83
+nome=Categoria 23 | faturamento=150974930.31
+nome=Categoria 24 | faturamento=147473283.79
+nome=Categoria 25 | faturamento=149017714.94
+nome=Categoria 26 | faturamento=150642429.18
+nome=Categoria 27 | faturamento=148844946.24
+nome=Categoria 28 | faturamento=149733467.28
+nome=Categoria 29 | faturamento=151344289.71
+nome=Categoria 3 | faturamento=149777646.96
+nome=Categoria 30 | faturamento=149126499.86
+nome=Categoria 4 | faturamento=150580277.06
+nome=Categoria 5 | faturamento=152119828.29
+nome=Categoria 6 | faturamento=150148655.55
+nome=Categoria 7 | faturamento=151585196.51
+nome=Categoria 8 | faturamento=152806715.07
+nome=Categoria 9 | faturamento=148721920.14

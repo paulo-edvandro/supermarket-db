@@ -1,0 +1,35 @@
+Perfil=SMALL seed=20261203 batchSales=500 heapMaxMiB=64
+MySQL=8.0.46 destino=localhost:3307/supermarket_av3_small
+COUNT filial=2 esperado=2
+COUNT funcionario=10 esperado=10
+COUNT cliente=100 esperado=100
+COUNT categoria=5 esperado=5
+COUNT fornecedor=10 esperado=10
+COUNT produto=50 esperado=50
+COUNT estoque=100 esperado=100
+COUNT venda=100 esperado=100
+COUNT item_venda=1000 esperado=1000
+COUNT pagamento=100 esperado=100
+numero_tabelas_incorreto=0
+orfaos_funcionario_id_filial=0
+orfaos_produto_id_categoria=0
+orfaos_produto_id_fornecedor=0
+orfaos_estoque_id_produto=0
+orfaos_estoque_id_filial=0
+orfaos_venda_id_cliente=0
+orfaos_venda_id_funcionario=0
+orfaos_item_venda_id_venda=0
+orfaos_item_venda_id_produto=0
+orfaos_pagamento_id_venda=0
+duplicatas_estoque=0
+duplicatas_item=0
+estoque_negativo=0
+itens_invalidos=0
+precos_invalidos=0
+salarios_invalidos=0
+pagamentos_invalidos=0
+vendas_sem_itens=0
+vendas_sem_pagamentos=0
+totais_divergentes=0
+itens_sem_estoque_filial=0
+VALIDACAO APROVADA: contagens e regras verificadas

@@ -1,0 +1,24 @@
+-- Todas as consultas devem retornar zero. Contagens de carga sao feitas pelo Validator.
+-- Comprovacao separada obrigatoria: SELECT COUNT(*) FROM item_venda;
+SELECT ABS(COUNT(*)-10) AS numero_tabelas_incorreto FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE';
+SELECT COUNT(*) AS orfaos_funcionario_id_filial FROM funcionario c LEFT JOIN filial p ON c.id_filial=p.id_filial WHERE c.id_filial IS NOT NULL AND p.id_filial IS NULL;
+SELECT COUNT(*) AS orfaos_produto_id_categoria FROM produto c LEFT JOIN categoria p ON c.id_categoria=p.id_categoria WHERE c.id_categoria IS NOT NULL AND p.id_categoria IS NULL;
+SELECT COUNT(*) AS orfaos_produto_id_fornecedor FROM produto c LEFT JOIN fornecedor p ON c.id_fornecedor=p.id_fornecedor WHERE c.id_fornecedor IS NOT NULL AND p.id_fornecedor IS NULL;
+SELECT COUNT(*) AS orfaos_estoque_id_produto FROM estoque c LEFT JOIN produto p ON c.id_produto=p.id_produto WHERE c.id_produto IS NOT NULL AND p.id_produto IS NULL;
+SELECT COUNT(*) AS orfaos_estoque_id_filial FROM estoque c LEFT JOIN filial p ON c.id_filial=p.id_filial WHERE c.id_filial IS NOT NULL AND p.id_filial IS NULL;
+SELECT COUNT(*) AS orfaos_venda_id_cliente FROM venda c LEFT JOIN cliente p ON c.id_cliente=p.id_cliente WHERE c.id_cliente IS NOT NULL AND p.id_cliente IS NULL;
+SELECT COUNT(*) AS orfaos_venda_id_funcionario FROM venda c LEFT JOIN funcionario p ON c.id_funcionario=p.id_funcionario WHERE c.id_funcionario IS NOT NULL AND p.id_funcionario IS NULL;
+SELECT COUNT(*) AS orfaos_item_venda_id_venda FROM item_venda c LEFT JOIN venda p ON c.id_venda=p.id_venda WHERE c.id_venda IS NOT NULL AND p.id_venda IS NULL;
+SELECT COUNT(*) AS orfaos_item_venda_id_produto FROM item_venda c LEFT JOIN produto p ON c.id_produto=p.id_produto WHERE c.id_produto IS NOT NULL AND p.id_produto IS NULL;
+SELECT COUNT(*) AS orfaos_pagamento_id_venda FROM pagamento c LEFT JOIN venda p ON c.id_venda=p.id_venda WHERE c.id_venda IS NOT NULL AND p.id_venda IS NULL;
+SELECT COUNT(*) AS duplicatas_estoque FROM (SELECT id_produto,id_filial FROM estoque GROUP BY id_produto,id_filial HAVING COUNT(*)>1) d;
+SELECT COUNT(*) AS duplicatas_item FROM (SELECT id_venda,id_produto FROM item_venda GROUP BY id_venda,id_produto HAVING COUNT(*)>1) d;
+SELECT COUNT(*) AS estoque_negativo FROM estoque WHERE quantidade<0 OR quantidade_minima<0;
+SELECT COUNT(*) AS itens_invalidos FROM item_venda WHERE quantidade<=0 OR preco_unitario<=0;
+SELECT COUNT(*) AS precos_invalidos FROM produto WHERE preco<=0;
+SELECT COUNT(*) AS salarios_invalidos FROM funcionario WHERE salario<0;
+SELECT COUNT(*) AS pagamentos_invalidos FROM pagamento WHERE valor<=0;
+SELECT COUNT(*) AS vendas_sem_itens FROM venda v WHERE NOT EXISTS (SELECT 1 FROM item_venda i WHERE i.id_venda=v.id_venda);
+SELECT COUNT(*) AS vendas_sem_pagamentos FROM venda v WHERE NOT EXISTS (SELECT 1 FROM pagamento p WHERE p.id_venda=v.id_venda);
+SELECT COUNT(*) AS totais_divergentes FROM venda v LEFT JOIN (SELECT id_venda,SUM(quantidade*preco_unitario) total FROM item_venda GROUP BY id_venda) i ON i.id_venda=v.id_venda LEFT JOIN (SELECT id_venda,SUM(valor) total FROM pagamento GROUP BY id_venda) p ON p.id_venda=v.id_venda WHERE i.total IS NULL OR p.total IS NULL OR i.total<>p.total;
+SELECT COUNT(*) AS itens_sem_estoque_filial FROM item_venda i JOIN venda v ON v.id_venda=i.id_venda JOIN funcionario f ON f.id_funcionario=v.id_funcionario LEFT JOIN estoque e ON e.id_produto=i.id_produto AND e.id_filial=f.id_filial WHERE e.id_produto IS NULL;
