@@ -1,0 +1,64 @@
+# Evidencia 01 - criacao em banco vazio
+
+Executado em: 30/11/2026 23:52
+Servidor: 8.0.46
+
+## Passos
+1. CREATE DATABASE av3_teste_colega CHARACTER SET utf8mb4 (banco vazio)
+2. mysql -u root av3_teste_colega < sql/01-criacao.sql
+3. Conferencia de tabelas, engines e constraints
+
+## Tabelas criadas
++-------------+--------+--------------------+
+| tabela      | ENGINE | collation          |
++-------------+--------+--------------------+
+| categoria   | InnoDB | utf8mb4_0900_ai_ci |
+| cliente     | InnoDB | utf8mb4_0900_ai_ci |
+| estoque     | InnoDB | utf8mb4_0900_ai_ci |
+| filial      | InnoDB | utf8mb4_0900_ai_ci |
+| fornecedor  | InnoDB | utf8mb4_0900_ai_ci |
+| funcionario | InnoDB | utf8mb4_0900_ai_ci |
+| item_venda  | InnoDB | utf8mb4_0900_ai_ci |
+| pagamento   | InnoDB | utf8mb4_0900_ai_ci |
+| produto     | InnoDB | utf8mb4_0900_ai_ci |
+| venda       | InnoDB | utf8mb4_0900_ai_ci |
++-------------+--------+--------------------+
+
+## Constraints
++-------------+------------------------+-------------+
+| tabela      | nome                   | tipo        |
++-------------+------------------------+-------------+
+| categoria   | PRIMARY                | PRIMARY KEY |
+| categoria   | uq_categoria_nome      | UNIQUE      |
+| cliente     | PRIMARY                | PRIMARY KEY |
+| cliente     | uq_cliente_cpf         | UNIQUE      |
+| estoque     | ck_estoque_quantidade  | CHECK       |
+| estoque     | ck_estoque_minima      | CHECK       |
+| estoque     | fk_estoque_filial      | FOREIGN KEY |
+| estoque     | fk_estoque_produto     | FOREIGN KEY |
+| estoque     | PRIMARY                | PRIMARY KEY |
+| filial      | PRIMARY                | PRIMARY KEY |
+| filial      | uq_filial_cnpj         | UNIQUE      |
+| fornecedor  | PRIMARY                | PRIMARY KEY |
+| fornecedor  | uq_fornecedor_cnpj     | UNIQUE      |
+| funcionario | ck_funcionario_salario | CHECK       |
+| funcionario | fk_funcionario_filial  | FOREIGN KEY |
+| funcionario | PRIMARY                | PRIMARY KEY |
+| funcionario | uq_funcionario_cpf     | UNIQUE      |
+| item_venda  | ck_item_quantidade     | CHECK       |
+| item_venda  | ck_item_preco          | CHECK       |
+| item_venda  | fk_item_produto        | FOREIGN KEY |
+| item_venda  | fk_item_venda          | FOREIGN KEY |
+| item_venda  | PRIMARY                | PRIMARY KEY |
+| pagamento   | ck_pagamento_valor     | CHECK       |
+| pagamento   | fk_pagamento_venda     | FOREIGN KEY |
+| pagamento   | PRIMARY                | PRIMARY KEY |
+| produto     | ck_produto_preco       | CHECK       |
+| produto     | fk_produto_categoria   | FOREIGN KEY |
+| produto     | fk_produto_fornecedor  | FOREIGN KEY |
+| produto     | PRIMARY                | PRIMARY KEY |
+| produto     | uq_produto_codigo      | UNIQUE      |
+| venda       | fk_venda_cliente       | FOREIGN KEY |
+| venda       | fk_venda_funcionario   | FOREIGN KEY |
+| venda       | PRIMARY                | PRIMARY KEY |
++-------------+------------------------+-------------+
