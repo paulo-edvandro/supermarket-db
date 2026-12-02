@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Modelo lógico - Rede de Supermercados</title>
+<title>Modelo logico - Rede de Supermercados (banco supermarket_av3_full)</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fff; }
   svg { display: block; }
@@ -14,261 +14,160 @@
 </style>
 </head>
 <body>
-<svg id="alvo" width="3800" height="2500" viewBox="0 0 3800 2500" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="3800" height="2500" fill="#ffffff"/>
+<svg id="alvo" width="4000" height="2500" viewBox="0 0 4000 2500" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="4000" height="2500" fill="#ffffff"/>
 </svg>
 <script>
+const LARG = 400, CAB = 40, LIN = 26;
+
 const tabelas = {
-  filial: {
-    x: 600, y: 420, colunas: [
-      ['PK', 'id_filial', 'INT'],
-      ['', 'nome', 'VARCHAR(100)'],
-      ['', 'cnpj', 'CHAR(14)'],
-      ['', 'cidade', 'VARCHAR(100)'],
-      ['', 'estado', 'CHAR(2)'],
-      ['', 'endereco', 'VARCHAR(255)']
-    ]
-  },
-  funcionario: {
-    x: 1600, y: 420, colunas: [
-      ['PK', 'id_funcionario', 'INT'],
-      ['FK', 'id_filial', 'INT'],
-      ['', 'nome', 'VARCHAR(100)'],
-      ['', 'cpf', 'CHAR(11)'],
-      ['', 'cargo', 'VARCHAR(50)'],
-      ['', 'salario', 'DECIMAL(10,2)']
-    ]
-  },
-  categoria: {
-    x: 2600, y: 420, colunas: [
-      ['PK', 'id_categoria', 'INT'],
-      ['', 'nome', 'VARCHAR(100)'],
-      ['', 'descricao', 'VARCHAR(255)']
-    ]
-  },
-  fornecedor: {
-    x: 3450, y: 420, colunas: [
-      ['PK', 'id_fornecedor', 'INT'],
-      ['', 'nome', 'VARCHAR(150)'],
-      ['', 'cnpj', 'CHAR(14)'],
-      ['', 'telefone', 'VARCHAR(20)']
-    ]
-  },
-  cliente: {
-    x: 600, y: 1300, colunas: [
-      ['PK', 'id_cliente', 'INT'],
-      ['', 'nome', 'VARCHAR(100)'],
-      ['', 'cpf', 'CHAR(11)'],
-      ['', 'telefone', 'VARCHAR(20)']
-    ]
-  },
-  venda: {
-    x: 1600, y: 1350, colunas: [
-      ['PK', 'id_venda', 'INT'],
-      ['FK', 'id_cliente', 'INT'],
-      ['FK', 'id_funcionario', 'INT'],
-      ['', 'data_hora', 'DATETIME']
-    ]
-  },
-  produto: {
-    x: 3050, y: 1350, colunas: [
-      ['PK', 'id_produto', 'INT'],
-      ['FK', 'id_categoria', 'INT'],
-      ['FK', 'id_fornecedor', 'INT'],
-      ['', 'nome', 'VARCHAR(150)'],
-      ['', 'codigo_barras', 'VARCHAR(14)'],
-      ['', 'preco', 'DECIMAL(10,2)']
-    ]
-  },
-  pagamento: {
-    x: 1450, y: 2200, colunas: [
-      ['PK', 'id_pagamento', 'INT'],
-      ['FK', 'id_venda', 'INT'],
-      ['', 'forma_pagamento', 'VARCHAR(20)'],
-      ['', 'valor', 'DECIMAL(10,2)']
-    ]
-  },
-  estoque: {
-    x: 2350, y: 2200, colunas: [
-      ['PK', 'id_produto', 'INT'],
-      ['PK', 'id_filial', 'INT'],
-      ['', 'quantidade', 'INT'],
-      ['', 'quantidade_minima', 'INT']
-    ]
-  },
-  item_venda: {
-    x: 3250, y: 2200, colunas: [
-      ['PK', 'id_venda', 'INT'],
-      ['PK', 'id_produto', 'INT'],
-      ['', 'quantidade', 'INT'],
-      ['', 'preco_unitario', 'DECIMAL(10,2)']
-    ]
-  }
+  filial: { x: 400, y: 400, colunas: [
+    ['PK','id_filial','INT',''], ['','nome','VARCHAR(100)',''], ['','cnpj','CHAR(14)','U'],
+    ['','cidade','VARCHAR(100)',''], ['','estado','CHAR(2)',''], ['','endereco','VARCHAR(255)','']] },
+  funcionario: { x: 1500, y: 400, colunas: [
+    ['PK','id_funcionario','INT',''], ['FK','id_filial','INT',''], ['','nome','VARCHAR(100)',''],
+    ['','cpf','CHAR(11)','U'], ['','cargo','VARCHAR(50)',''], ['','salario','DECIMAL(10,2)','']] },
+  categoria: { x: 2700, y: 400, colunas: [
+    ['PK','id_categoria','INT',''], ['','nome','VARCHAR(100)','U'], ['','descricao','VARCHAR(255)','N']] },
+  fornecedor: { x: 3600, y: 400, colunas: [
+    ['PK','id_fornecedor','INT',''], ['','nome','VARCHAR(150)',''], ['','cnpj','CHAR(14)','U'],
+    ['','telefone','VARCHAR(20)','N']] },
+  cliente: { x: 400, y: 1250, colunas: [
+    ['PK','id_cliente','INT',''], ['','nome','VARCHAR(100)',''], ['','cpf','CHAR(11)','U'],
+    ['','telefone','VARCHAR(20)','N']] },
+  venda: { x: 1500, y: 1250, colunas: [
+    ['PK','id_venda','INT',''], ['FK','id_cliente','INT','N'], ['FK','id_funcionario','INT',''],
+    ['','data_hora','DATETIME','']] },
+  estoque: { x: 2700, y: 1250, colunas: [
+    ['PK','id_produto','INT',''], ['PK','id_filial','INT',''], ['','quantidade','INT',''],
+    ['','quantidade_minima','INT','']] },
+  produto: { x: 3600, y: 1250, colunas: [
+    ['PK','id_produto','INT',''], ['FK','id_categoria','INT',''], ['FK','id_fornecedor','INT',''],
+    ['','nome','VARCHAR(150)',''], ['','codigo_barras','VARCHAR(14)','U'], ['','preco','DECIMAL(10,2)','']] },
+  pagamento: { x: 1500, y: 2050, colunas: [
+    ['PK','id_pagamento','INT',''], ['FK','id_venda','INT',''], ['','forma_pagamento','VARCHAR(20)',''],
+    ['','valor','DECIMAL(10,2)','']] },
+  item_venda: { x: 3600, y: 2050, colunas: [
+    ['PK','id_venda','INT',''], ['PK','id_produto','INT',''], ['','quantidade','INT',''],
+    ['','preco_unitario','DECIMAL(10,2)','']] }
 };
 
-const relacoes = [
-  { de: 'filial',      para: 'funcionario', a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'categoria',   para: 'produto',     a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'fornecedor',  para: 'produto',     a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'cliente',     para: 'venda',       a: { min: 0, max: 'N' }, b: { min: 0, max: '1' } },
-  { de: 'funcionario', para: 'venda',       a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'filial',      para: 'estoque',     a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'venda',       para: 'pagamento',   a: { min: 1, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'venda',       para: 'item_venda',  a: { min: 1, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'produto',     para: 'estoque',     a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } },
-  { de: 'produto',     para: 'item_venda',  a: { min: 0, max: 'N' }, b: { min: 1, max: '1' } }
+const ligacoes = [
+  { de: 'filial',      para: 'funcionario', muitos: 'filial' },
+  { de: 'funcionario', para: 'venda',       muitos: 'funcionario' },
+  { de: 'cliente',     para: 'venda',       muitos: 'cliente' },
+  { de: 'categoria',   para: 'produto',     muitos: 'categoria' },
+  { de: 'fornecedor',  para: 'produto',     muitos: 'fornecedor' },
+  { de: 'filial',      para: 'estoque',     muitos: 'filial' },
+  { de: 'produto',     para: 'estoque',     muitos: 'produto' },
+  { de: 'venda',       para: 'pagamento',   muitos: 'venda' },
+  { de: 'venda',       para: 'item_venda',  muitos: 'venda' },
+  { de: 'produto',     para: 'item_venda',  muitos: 'produto' }
 ];
-
-const LARGURA = 360;
-const ALT_CABECALHO = 36;
-const ALT_LINHA = 25;
-const PAD = 6;
 
 const svg = document.getElementById('alvo');
 const NS = 'http://www.w3.org/2000/svg';
-
-function criar(tag, attrs, texto) {
+const criar = (tag, attrs, texto) => {
   const el = document.createElementNS(NS, tag);
   for (const k in attrs) el.setAttribute(k, attrs[k]);
   if (texto !== undefined) el.textContent = texto;
   svg.appendChild(el);
   return el;
+};
+
+Object.entries(tabelas).forEach(([nome, t]) => {
+  t.altura = CAB + t.colunas.length * LIN;
+});
+
+// ponto na borda da caixa na direcao do alvo
+function borda(t, ax, ay) {
+  const cx = t.x, cy = t.y + t.altura / 2;
+  const dx = ax - cx, dy = ay - cy;
+  if (dx === 0 && dy === 0) return { x: cx, y: cy };
+  const meiaL = LARG / 2, meiaA = t.altura / 2;
+  const escala = Math.min(
+    dx === 0 ? Infinity : meiaL / Math.abs(dx),
+    dy === 0 ? Infinity : meiaA / Math.abs(dy)
+  );
+  return { x: cx + dx * escala, y: cy + dy * escala };
 }
 
-function altura(t) {
-  return ALT_CABECALHO + t.colunas.length * ALT_LINHA + PAD;
-}
-
-function pontoBorda(t, dx, dy) {
-  const meiaLargura = LARGURA / 2;
-  const meiaAltura = altura(t) / 2;
-  const k = Math.min(meiaLargura / Math.abs(dx), meiaAltura / Math.abs(dy));
-  return { x: t.x + dx * k, y: t.y + dy * k };
-}
-
-function desenharSimbolo(ponto, dir, lado) {
-  const perp = { x: -dir.y, y: dir.x };
-  const traco = { stroke: '#222', 'stroke-width': 2.5 };
-
-  if (lado.max === 'N') {
-    const m = { x: ponto.x + dir.x * 24, y: ponto.y + dir.y * 24 };
-    criar('line', Object.assign({ x1: m.x, y1: m.y, x2: ponto.x, y2: ponto.y }, traco));
-    criar('line', Object.assign({
-      x1: m.x, y1: m.y,
-      x2: ponto.x + perp.x * 15, y2: ponto.y + perp.y * 15
-    }, traco));
-    criar('line', Object.assign({
-      x1: m.x, y1: m.y,
-      x2: ponto.x - perp.x * 15, y2: ponto.y - perp.y * 15
-    }, traco));
-  } else {
-    const m = { x: ponto.x + dir.x * 16, y: ponto.y + dir.y * 16 };
-    criar('line', Object.assign({
-      x1: m.x - perp.x * 15, y1: m.y - perp.y * 15,
-      x2: m.x + perp.x * 15, y2: m.y + perp.y * 15
-    }, traco));
-  }
-
-  if (lado.min === 0) {
-    criar('circle', {
-      cx: ponto.x + dir.x * 42, cy: ponto.y + dir.y * 42, r: 7,
-      fill: '#ffffff', stroke: '#222', 'stroke-width': 2.5
-    });
+function pontaMuitos(px, py, ang) {
+  for (const d of [-0.42, 0, 0.42]) {
+    criar('line', { x1: px, y1: py, x2: px + Math.cos(ang + d) * 22, y2: py + Math.sin(ang + d) * 22,
+      stroke: '#444', 'stroke-width': 2 });
   }
 }
 
-relacoes.forEach(r => {
-  const a = tabelas[r.de], b = tabelas[r.para];
-  criar('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#444', 'stroke-width': 2.5 });
-});
+function pontaUm(px, py, ang) {
+  const px2 = Math.cos(ang + Math.PI / 2) * 16, py2 = Math.sin(ang + Math.PI / 2) * 16;
+  criar('line', { x1: px - px2, y1: py - py2, x2: px + px2, y2: py + py2, stroke: '#444', 'stroke-width': 2.4 });
+}
 
-relacoes.forEach(r => {
-  const a = tabelas[r.de], b = tabelas[r.para];
-  const dx = b.x - a.x, dy = b.y - a.y;
-  const comp = Math.hypot(dx, dy);
-  const dir = { x: dx / comp, y: dy / comp };
+ligacoes.forEach(l => {
+  const a = tabelas[l.de], b = tabelas[l.para];
+  const pa = borda(a, b.x, b.y + b.altura / 2);
+  const pb = borda(b, a.x, a.y + a.altura / 2);
+  criar('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: '#444', 'stroke-width': 2 });
 
-  desenharSimbolo(pontoBorda(a, dir.x, dir.y), dir, r.a);
-  desenharSimbolo(pontoBorda(b, -dir.x, -dir.y), { x: -dir.x, y: -dir.y }, r.b);
-});
-
-relacoes.forEach(r => {
-  const a = tabelas[r.de], b = tabelas[r.para];
-  const dx = b.x - a.x, dy = b.y - a.y;
-  const comp = Math.hypot(dx, dy);
-  const px = -dy / comp, py = dx / comp;
-  [[0.3, `${r.a.min},${r.a.max}`], [0.7, `${r.b.min},${r.b.max}`]].forEach(([t, rotulo]) => {
-    criar('text', {
-      x: a.x + dx * t + px * 24, y: a.y + dy * t + py * 24,
-      'text-anchor': 'middle', 'dominant-baseline': 'middle',
-      'font-size': 17, 'font-weight': 'bold', fill: '#b3261e'
-    }, rotulo);
-  });
+  const angA = Math.atan2(pb.y - pa.y, pb.x - pa.x);
+  const angB = Math.atan2(pa.y - pb.y, pa.x - pb.x);
+  const ladoMuitos = l.muitos === l.de ? 'a' : 'b';
+  if (ladoMuitos === 'a') { pontaMuitos(pa.x, pa.y, angA + Math.PI); pontaUm(pb.x, pb.y, angB + Math.PI); }
+  else { pontaMuitos(pb.x, pb.y, angB + Math.PI); pontaUm(pa.x, pa.y, angA + Math.PI); }
 });
 
 Object.entries(tabelas).forEach(([nome, t]) => {
-  const alt = altura(t);
-  const topo = t.y - alt / 2;
+  criar('rect', { x: t.x - LARG/2, y: t.y, width: LARG, height: t.altura,
+    fill: '#ffffff', stroke: '#111', 'stroke-width': 2.5 });
+  criar('rect', { x: t.x - LARG/2, y: t.y, width: LARG, height: CAB,
+    fill: '#f1f3f5', stroke: '#111', 'stroke-width': 2.5 });
+  criar('text', { x: t.x, y: t.y + CAB/2, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+    'font-size': 21, 'font-weight': 'bold', fill: '#111' }, nome);
 
-  criar('rect', {
-    x: t.x - LARGURA / 2, y: topo, width: LARGURA, height: alt,
-    fill: '#ffffff', stroke: '#222', 'stroke-width': 2.5
-  });
-  criar('rect', {
-    x: t.x - LARGURA / 2, y: topo, width: LARGURA, height: ALT_CABECALHO,
-    fill: '#e8eef6', stroke: '#222', 'stroke-width': 2.5
-  });
-  criar('text', {
-    x: t.x, y: topo + ALT_CABECALHO / 2 + 1, 'text-anchor': 'middle',
-    'dominant-baseline': 'middle', 'font-size': 21, 'font-weight': 'bold', fill: '#12213a'
-  }, nome);
-
-  t.colunas.forEach(([marca, coluna, tipo], i) => {
-    const y = topo + ALT_CABECALHO + i * ALT_LINHA + ALT_LINHA / 2 + 1;
-
-    criar('line', {
-      x1: t.x - LARGURA / 2, y1: topo + ALT_CABECALHO + i * ALT_LINHA,
-      x2: t.x + LARGURA / 2, y2: topo + ALT_CABECALHO + i * ALT_LINHA,
-      stroke: '#dfe3e8', 'stroke-width': 1
-    });
-
-    if (marca) {
-      criar('text', {
-        x: t.x - LARGURA / 2 + 16, y, 'dominant-baseline': 'middle',
-        'font-size': 14, 'font-weight': 'bold',
-        fill: marca === 'PK' ? '#8a5a00' : '#1c5d99'
-      }, marca);
-    }
-
-    criar('text', {
-      x: t.x - LARGURA / 2 + 54, y, 'dominant-baseline': 'middle',
-      'font-size': 17, fill: '#111',
-      'text-decoration': marca === 'PK' ? 'underline' : 'none'
-    }, coluna);
-
-    criar('text', {
-      x: t.x + LARGURA / 2 - 14, y, 'text-anchor': 'end', 'dominant-baseline': 'middle',
-      'font-size': 14, fill: '#666'
-    }, tipo);
+  t.colunas.forEach(([marca, coluna, tipo, extra], i) => {
+    const y = t.y + CAB + i * LIN + LIN/2;
+    criar('line', { x1: t.x - LARG/2, y1: t.y + CAB + i * LIN, x2: t.x + LARG/2, y2: t.y + CAB + i * LIN,
+      stroke: '#d5d8db', 'stroke-width': 1 });
+    if (marca) criar('text', { x: t.x - LARG/2 + 12, y, 'dominant-baseline': 'middle',
+      'font-size': 16, 'font-weight': 'bold', fill: marca === 'PK' ? '#111' : '#1d4ed8' }, marca);
+    criar('text', { x: t.x - LARG/2 + 62, y, 'dominant-baseline': 'middle',
+      'font-size': 17, fill: '#111', 'text-decoration': marca === 'PK' ? 'underline' : 'none' }, coluna);
+    criar('text', { x: t.x + LARG/2 - 12, y, 'text-anchor': 'end', 'dominant-baseline': 'middle',
+      'font-size': 15, fill: '#555' }, tipo + (extra === 'N' ? ' *' : '') + (extra === 'U' ? ' U' : ''));
   });
 });
 
-const lx = 70, ly = 2400;
-criar('rect', { x: lx, y: ly - 20, width: 26, height: 26, fill: '#e8eef6', stroke: '#222', 'stroke-width': 2 });
-criar('text', { x: lx + 38, y: ly, 'font-size': 20, fill: '#111' }, 'tabela e colunas');
-criar('text', { x: lx + 340, y: ly, 'font-size': 20, 'font-weight': 'bold', fill: '#8a5a00' }, 'PK');
-criar('text', { x: lx + 385, y: ly, 'font-size': 20, fill: '#111' }, 'chave primaria');
-criar('text', { x: lx + 560, y: ly, 'font-size': 20, 'font-weight': 'bold', fill: '#1c5d99' }, 'FK');
-criar('text', { x: lx + 605, y: ly, 'font-size': 20, fill: '#111' }, 'chave estrangeira');
-criar('line', { x1: lx + 800, y1: ly - 22, x2: lx + 800, y2: ly + 6, stroke: '#222', 'stroke-width': 2.5 });
-criar('text', { x: lx + 815, y: ly, 'font-size': 20, fill: '#111' }, 'um');
-criar('circle', { cx: lx + 880, cy: ly - 8, r: 7, fill: '#fff', stroke: '#222', 'stroke-width': 2.5 });
-criar('text', { x: lx + 895, y: ly, 'font-size': 20, fill: '#111' }, 'zero');
-criar('line', { x1: lx + 1000, y1: ly - 22, x2: lx + 980, y2: ly + 6, stroke: '#222', 'stroke-width': 2.5 });
-criar('line', { x1: lx + 1000, y1: ly - 22, x2: lx + 1000, y2: ly + 6, stroke: '#222', 'stroke-width': 2.5 });
-criar('line', { x1: lx + 1000, y1: ly - 22, x2: lx + 1020, y2: ly + 6, stroke: '#222', 'stroke-width': 2.5 });
-criar('text', { x: lx + 1035, y: ly, 'font-size': 20, fill: '#111' }, 'muitos (pe de galinha)');
-criar('text', { x: lx + 1360, y: ly, 'font-size': 20, 'font-weight': 'bold', fill: '#b3261e' }, '0,N = minimo e maximo');
+const ly = 2350;
+criar('text', { x: 70, y: ly, 'font-size': 19, fill: '#111' }, 'PK = chave primaria (sublinhada)');
+criar('text', { x: 470, y: ly, 'font-size': 19, fill: '#1d4ed8' }, 'FK = chave estrangeira');
+criar('text', { x: 810, y: ly, 'font-size': 19, fill: '#111' }, 'U = valor unico (chave candidata)');
+criar('text', { x: 1250, y: ly, 'font-size': 19, fill: '#111' }, '* = aceita nulo (opcional)');
+criar('line', { x1: 1620, y1: ly - 6, x2: 1700, y2: ly - 6, stroke: '#444', 'stroke-width': 2 });
+for (const d of [-0.42, 0, 0.42])
+  criar('line', { x1: 1700, y1: ly - 6, x2: 1700 + Math.cos(d) * 20, y2: ly - 6 + Math.sin(d) * 20, stroke: '#444', 'stroke-width': 2 });
+criar('text', { x: 1730, y: ly, 'font-size': 19, fill: '#111' }, 'pe de galinha = lado muitos');
+criar('line', { x1: 2140, y1: ly - 16, x2: 2140, y2: ly + 4, stroke: '#444', 'stroke-width': 2.4 });
+criar('line', { x1: 2140, y1: ly - 6, x2: 2220, y2: ly - 6, stroke: '#444', 'stroke-width': 2 });
+criar('text', { x: 2240, y: ly, 'font-size': 19, fill: '#111' }, 'traco = lado um');
+
+// conferencia: nenhuma linha pode atravessar a caixa de outra tabela
+const problemas = [];
+ligacoes.forEach(l => {
+  const a = tabelas[l.de], b = tabelas[l.para];
+  const pa = borda(a, b.x, b.y + b.altura / 2);
+  const pb = borda(b, a.x, a.y + a.altura / 2);
+  for (let i = 1; i < 100; i++) {
+    const x = pa.x + (pb.x - pa.x) * i / 100, y = pa.y + (pb.y - pa.y) * i / 100;
+    for (const [nome, t] of Object.entries(tabelas)) {
+      if (nome === l.de || nome === l.para) continue;
+      if (x > t.x - LARG/2 + 2 && x < t.x + LARG/2 - 2 && y > t.y + 2 && y < t.y + t.altura - 2) {
+        problemas.push(l.de + '-' + l.para + ' atravessa ' + nome);
+      }
+    }
+  }
+});
+document.title = 'Modelo logico 10 tabelas | cruzamentos: ' + (problemas.length ? [...new Set(problemas)].join('; ') : 'nenhum');
 </script>
 </body>
 </html>
