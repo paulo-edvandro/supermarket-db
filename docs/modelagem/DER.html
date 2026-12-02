@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>DER - Rede de Supermercados</title>
+<title>DER - Rede de Supermercados (banco supermarket_av3_full)</title>
 <style>
   html, body { margin: 0; padding: 0; background: #fff; }
   svg { display: block; }
@@ -14,119 +14,168 @@
 </style>
 </head>
 <body>
-<svg id="alvo" width="3800" height="2600" viewBox="0 0 3800 2600" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="3800" height="2600" fill="#ffffff"/>
+<svg id="alvo" width="4000" height="2350" viewBox="0 0 4000 2350" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="4000" height="2350" fill="#ffffff"/>
 </svg>
 <script>
+const L = 250, A = 76, EL = 196, EA = 44;
+
 const entidades = {
-  FILIAL:      { x: 620,  y: 450,  atributos: [['id_filial', 1], ['nome', 0], ['cnpj', 0], ['cidade', 0], ['estado', 0], ['endereco', 0]] },
-  FUNCIONARIO: { x: 1620, y: 450,  atributos: [['id_funcionario', 1], ['id_filial', 0], ['nome', 0], ['cpf', 0], ['cargo', 0], ['salario', 0]] },
-  CATEGORIA:   { x: 2620, y: 450,  atributos: [['id_categoria', 1], ['nome', 0], ['descricao', 0]] },
-  FORNECEDOR:  { x: 3480, y: 450,  atributos: [['id_fornecedor', 1], ['nome', 0], ['cnpj', 0], ['telefone', 0]] },
-  CLIENTE:     { x: 620,  y: 1350, atributos: [['id_cliente', 1], ['nome', 0], ['cpf', 0], ['telefone', 0]] },
-  VENDA:       { x: 1620, y: 1350, atributos: [['id_venda', 1], ['id_cliente', 0], ['id_funcionario', 0], ['data_hora', 0]] },
-  PRODUTO:     { x: 3050, y: 1350, atributos: [['id_produto', 1], ['id_categoria', 0], ['id_fornecedor', 0], ['nome', 0], ['codigo_barras', 0], ['preco', 0]] },
-  PAGAMENTO:   { x: 1500, y: 2180, atributos: [['id_pagamento', 1], ['id_venda', 0], ['forma_pagamento', 0], ['valor', 0]] },
-  ESTOQUE:     { x: 2350, y: 2180, atributos: [['id_produto', 1], ['id_filial', 1], ['quantidade', 0], ['quantidade_minima', 0]] },
-  ITEM_VENDA:  { x: 3250, y: 2180, atributos: [['id_venda', 1], ['id_produto', 1], ['quantidade', 0], ['preco_unitario', 0]] }
+  FILIAL:      { x: 400,  y: 400,  atr: [['id_filial',1],['nome',0],['cnpj',0],['cidade',0],['estado',0],['endereco',0]] },
+  FUNCIONARIO: { x: 1500, y: 400,  atr: [['id_funcionario',1],['id_filial',0],['nome',0],['cpf',0],['cargo',0],['salario',0]] },
+  CATEGORIA:   { x: 2700, y: 400,  atr: [['id_categoria',1],['nome',0],['descricao',0]] },
+  FORNECEDOR:  { x: 3600, y: 400,  atr: [['id_fornecedor',1],['nome',0],['cnpj',0],['telefone',0]] },
+  CLIENTE:     { x: 400,  y: 1200, atr: [['id_cliente',1],['nome',0],['cpf',0],['telefone',0]] },
+  VENDA:       { x: 1500, y: 1200, atr: [['id_venda',1],['id_cliente',0],['id_funcionario',0],['data_hora',0]] },
+  ESTOQUE:     { x: 2700, y: 1200, atr: [['id_produto',1],['id_filial',1],['quantidade',0],['quantidade_minima',0]] },
+  PRODUTO:     { x: 3600, y: 1200, atr: [['id_produto',1],['id_categoria',0],['id_fornecedor',0],['nome',0],['codigo_barras',0],['preco',0]] },
+  PAGAMENTO:   { x: 1500, y: 2000, atr: [['id_pagamento',1],['id_venda',0],['forma_pagamento',0],['valor',0]] },
+  ITEM_VENDA:  { x: 3600, y: 2000, atr: [['id_venda',1],['id_produto',1],['quantidade',0],['preco_unitario',0]] }
 };
 
+// t = posicao do losango no caminho; a = cardinalidade na ponta "de"; b = na ponta "para"
 const relacoes = [
-  { nome: 'trabalha',  de: 'FILIAL',      para: 'FUNCIONARIO', a: '0,N', b: '1,1' },
-  { nome: 'classifica', de: 'CATEGORIA',  para: 'PRODUTO',     a: '0,N', b: '1,1' },
-  { nome: 'fornece',   de: 'FORNECEDOR',  para: 'PRODUTO',     a: '0,N', b: '1,1' },
-  { nome: 'compra',    de: 'CLIENTE',     para: 'VENDA',       a: '0,N', b: '0,1' },
-  { nome: 'registra',  de: 'FUNCIONARIO', para: 'VENDA',       a: '0,N', b: '1,1' },
-  { nome: 'armazena',  de: 'FILIAL',      para: 'ESTOQUE',     a: '0,N', b: '1,1' },
-  { nome: 'pago_com',  de: 'VENDA',       para: 'PAGAMENTO',   a: '1,N', b: '1,1' },
-  { nome: 'contem',    de: 'VENDA',       para: 'ITEM_VENDA',  a: '1,N', b: '1,1' },
-  { nome: 'estocado',  de: 'PRODUTO',     para: 'ESTOQUE',     a: '0,N', b: '1,1' },
-  { nome: 'vende',     de: 'PRODUTO',     para: 'ITEM_VENDA',  a: '0,N', b: '1,1' }
+  { nome: 'trabalha',  de: 'FILIAL',      para: 'FUNCIONARIO', t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'armazena',  de: 'FILIAL',      para: 'ESTOQUE',     t: 0.34, a: '0,N', b: '1,1' },
+  { nome: 'compra',    de: 'CLIENTE',     para: 'VENDA',       t: 0.50, a: '0,N', b: '0,1' },
+  { nome: 'registra',  de: 'FUNCIONARIO', para: 'VENDA',       t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'classifica',de: 'CATEGORIA',   para: 'PRODUTO',     t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'fornece',   de: 'FORNECEDOR',  para: 'PRODUTO',     t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'estocado',  de: 'PRODUTO',     para: 'ESTOQUE',     t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'contem',    de: 'VENDA',       para: 'ITEM_VENDA',  t: 0.50, a: '1,N', b: '1,1' },
+  { nome: 'vende',     de: 'PRODUTO',     para: 'ITEM_VENDA',  t: 0.50, a: '0,N', b: '1,1' },
+  { nome: 'pago_com',  de: 'VENDA',       para: 'PAGAMENTO',   t: 0.50, a: '1,N', b: '1,1' }
 ];
 
 const svg = document.getElementById('alvo');
 const NS = 'http://www.w3.org/2000/svg';
-
-function criar(tag, attrs, texto) {
+const criar = (tag, attrs, texto) => {
   const el = document.createElementNS(NS, tag);
   for (const k in attrs) el.setAttribute(k, attrs[k]);
   if (texto !== undefined) el.textContent = texto;
   svg.appendChild(el);
   return el;
-}
+};
 
-const lagEnt = 250, altEnt = 76;
-const lagElo = 190, altElo = 42;
-
+// 1. linhas
 relacoes.forEach(r => {
   const a = entidades[r.de], b = entidades[r.para];
-  criar('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#333', 'stroke-width': 2 });
+  criar('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#444', 'stroke-width': 2 });
 });
 
+// 2. cardinalidades
 relacoes.forEach(r => {
   const a = entidades[r.de], b = entidades[r.para];
-  const dx = b.x - a.x, dy = b.y - a.y;
-  const comp = Math.hypot(dx, dy);
+  const dx = b.x - a.x, dy = b.y - a.y, comp = Math.hypot(dx, dy);
   const px = -dy / comp, py = dx / comp;
-  [[0.28, r.a], [0.72, r.b]].forEach(([t, rotulo]) => {
+  [[0.20, r.a], [0.80, r.b]].forEach(([t, rotulo]) => {
     criar('text', {
       x: a.x + dx * t + px * 26, y: a.y + dy * t + py * 26,
       'text-anchor': 'middle', 'dominant-baseline': 'middle',
-      'font-size': 19, 'font-weight': 'bold', fill: '#b3261e'
+      'font-size': 20, 'font-weight': 'bold', fill: '#b3261e'
     }, rotulo);
   });
 });
 
+// 3. losangos
 relacoes.forEach(r => {
   const a = entidades[r.de], b = entidades[r.para];
-  const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-  const larg = Math.max(150, r.nome.length * 12 + 50), alt = 76;
+  const cx = a.x + (b.x - a.x) * r.t, cy = a.y + (b.y - a.y) * r.t;
+  const larg = Math.max(170, r.nome.length * 13 + 60), alt = 78;
   criar('polygon', {
-    points: `${cx},${cy - alt / 2} ${cx + larg / 2},${cy} ${cx},${cy + alt / 2} ${cx - larg / 2},${cy}`,
-    fill: '#ffffff', stroke: '#333', 'stroke-width': 2
+    points: `${cx},${cy - alt/2} ${cx + larg/2},${cy} ${cx},${cy + alt/2} ${cx - larg/2},${cy}`,
+    fill: '#ffffff', stroke: '#444', 'stroke-width': 2
   });
-  criar('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 19, fill: '#111' }, r.nome);
+  criar('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 20, fill: '#111' }, r.nome);
 });
 
+// 4. retangulos das entidades
 Object.entries(entidades).forEach(([nome, e]) => {
   criar('rect', {
-    x: e.x - lagEnt / 2, y: e.y - altEnt / 2, width: lagEnt, height: altEnt,
-    fill: '#ffffff', stroke: '#333', 'stroke-width': 2.5
+    x: e.x - L/2, y: e.y - A/2, width: L, height: A,
+    fill: '#ffffff', stroke: '#111', 'stroke-width': 2.5
   });
-  criar('text', { x: e.x, y: e.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 21, 'font-weight': 'bold', fill: '#111' }, nome);
+  criar('text', { x: e.x, y: e.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+    'font-size': 22, 'font-weight': 'bold', fill: '#111' }, nome);
 });
 
+// 5. atributos
 Object.entries(entidades).forEach(([nome, e]) => {
-  const lista = e.atributos;
-  const colunas = Math.min(3, lista.length);
-  const baseY = e.y - (altEnt / 2 + 34 + altElo / 2);
-
+  const lista = e.atr, colunas = Math.min(3, lista.length);
+  const baseY = e.y - (A/2 + 36 + EA/2);
   lista.forEach(([atributo, chave], i) => {
-    const linha = Math.floor(i / colunas);
-    const col = i % colunas;
+    const linha = Math.floor(i / colunas), col = i % colunas;
     const naLinha = Math.min(colunas, lista.length - linha * colunas);
-    const cx = e.x + (col - (naLinha - 1) / 2) * (lagElo + 6);
-    const cy = baseY - linha * (altElo + 8);
-
-    criar('line', { x1: cx, y1: cy, x2: e.x, y2: e.y, stroke: '#666', 'stroke-width': 1.4 });
-    criar('ellipse', { cx, cy, rx: lagElo / 2, ry: altElo / 2, fill: '#ffffff', stroke: '#333', 'stroke-width': 1.8 });
-    criar('text', {
-      x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
-      'font-size': 17, fill: '#111',
-      'text-decoration': chave ? 'underline' : 'none'
-    }, atributo);
+    const cx = e.x + (col - (naLinha - 1)/2) * (EL + 8);
+    const cy = baseY - linha * (EA + 10);
+    criar('line', { x1: cx, y1: cy + EA/2, x2: e.x, y2: e.y - A/2, stroke: '#777', 'stroke-width': 1.3 });
+    criar('ellipse', { cx, cy, rx: EL/2, ry: EA/2, fill: '#ffffff', stroke: '#111', 'stroke-width': 1.8 });
+    criar('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+      'font-size': 17, fill: '#111', 'text-decoration': chave ? 'underline' : 'none' }, atributo);
   });
 });
 
-const lx = 80, ly = 2500;
-criar('rect', { x: lx, y: ly - 26, width: 90, height: 44, fill: '#fff', stroke: '#333', 'stroke-width': 2 });
-criar('text', { x: lx + 105, y: ly, 'font-size': 19, fill: '#111' }, 'entidade');
-criar('polygon', { points: `${lx + 370},${ly - 22} ${lx + 415},${ly - 4} ${lx + 370},${ly + 14} ${lx + 325},${ly - 4}`, fill: '#fff', stroke: '#333', 'stroke-width': 2 });
-criar('text', { x: lx + 430, y: ly, 'font-size': 19, fill: '#111' }, 'relacionamento');
-criar('ellipse', { cx: lx + 740, cy: ly - 4, rx: 95, ry: 21, fill: '#fff', stroke: '#333', 'stroke-width': 2 });
-criar('text', { x: lx + 740, y: ly - 4, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 18, fill: '#111' }, 'atributo');
-criar('text', { x: lx + 860, y: ly, 'font-size': 19, fill: '#111' }, 'sublinhado = chave primaria');
-criar('text', { x: lx + 1170, y: ly, 'font-size': 19, 'font-weight': 'bold', fill: '#b3261e' }, '0,N e 1,1 = cardinalidade minima e maxima');
+// 6. legenda
+const ly = 2260;
+criar('rect', { x: 70, y: ly - 28, width: 96, height: 46, fill: '#fff', stroke: '#111', 'stroke-width': 2 });
+criar('text', { x: 186, y: ly, 'font-size': 19, fill: '#111' }, 'entidade');
+criar('polygon', { points: `470,${ly-24} 520,${ly-3} 470,${ly+18} 420,${ly-3}`, fill: '#fff', stroke: '#444', 'stroke-width': 2 });
+criar('text', { x: 536, y: ly, 'font-size': 19, fill: '#111' }, 'relacionamento');
+criar('ellipse', { cx: 860, cy: ly - 3, rx: 98, ry: 22, fill: '#fff', stroke: '#111', 'stroke-width': 2 });
+criar('text', { x: 860, y: ly - 3, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 18, fill: '#111' }, 'atributo');
+criar('text', { x: 990, y: ly, 'font-size': 19, fill: '#111' }, 'sublinhado = chave primaria');
+criar('text', { x: 1330, y: ly, 'font-size': 19, 'font-weight': 'bold', fill: '#b3261e' }, '0,N e 1,1 = cardinalidade minima e maxima');
+criar('text', { x: 1990, y: ly, 'font-size': 19, fill: '#111' }, '0 = pode nao existir; 1 = obrigatorio; N = muitos');
+
+// 7. conferencia de sobreposicao (vai para o title)
+const losangos = relacoes.map(r => {
+  const a = entidades[r.de], b = entidades[r.para];
+  return { nome: r.nome, cx: a.x + (b.x - a.x) * r.t, cy: a.y + (b.y - a.y) * r.t,
+           rx: Math.max(170, r.nome.length * 13 + 60)/2, ry: 39 };
+});
+const choques = [];
+for (let i = 0; i < losangos.length; i++)
+  for (let j = i + 1; j < losangos.length; j++) {
+    const p = losangos[i], q = losangos[j];
+    if (Math.abs(p.cx - q.cx) < p.rx + q.rx && Math.abs(p.cy - q.cy) < p.ry + q.ry)
+      choques.push(p.nome + ' x ' + q.nome);
+  }
+
+// linha atravessando o retangulo de uma entidade que nao e a ponta
+const atravessa = [];
+relacoes.forEach(r => {
+  const a = entidades[r.de], b = entidades[r.para];
+  for (let i = 1; i < 200; i++) {
+    const x = a.x + (b.x - a.x) * i / 200, y = a.y + (b.y - a.y) * i / 200;
+    for (const [nome, e] of Object.entries(entidades)) {
+      if (nome === r.de || nome === r.para) continue;
+      if (x > e.x - L/2 + 2 && x < e.x + L/2 - 2 && y > e.y - A/2 + 2 && y < e.y + A/2 - 2)
+        atravessa.push(r.nome + ' em ' + nome);
+    }
+  }
+});
+
+// elipses de entidades diferentes encostando
+const elipses = [];
+Object.entries(entidades).forEach(([nome, e]) => {
+  const lista = e.atr, colunas = Math.min(3, lista.length);
+  const baseY = e.y - (A/2 + 36 + EA/2);
+  lista.forEach(([atributo], i) => {
+    const linha = Math.floor(i / colunas), col = i % colunas;
+    const naLinha = Math.min(colunas, lista.length - linha * colunas);
+    elipses.push({ nome: nome + '.' + atributo,
+      cx: e.x + (col - (naLinha - 1)/2) * (EL + 8), cy: baseY - linha * (EA + 10), rx: EL/2, ry: EA/2 });
+  });
+});
+for (let i = 0; i < elipses.length; i++)
+  for (let j = i + 1; j < elipses.length; j++) {
+    const p = elipses[i], q = elipses[j];
+    if (Math.abs(p.cx - q.cx) < p.rx + q.rx - 4 && Math.abs(p.cy - q.cy) < p.ry + q.ry - 4)
+      choques.push(p.nome + ' x ' + q.nome);
+  }
+
+document.title = 'DER 10 entidades | sobreposicoes: ' + (choques.length ? [...new Set(choques)].join('; ') : 'nenhuma')
+  + ' | linhas atravessando entidade: ' + (atravessa.length ? [...new Set(atravessa)].join('; ') : 'nenhuma');
 </script>
 </body>
 </html>

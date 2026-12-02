@@ -7,7 +7,7 @@ Entrega do colega para revisão. Segue `docs/CONTRATO_BANCO.md` sem alterar nome
 | Arquivo | Conteúdo | Issue |
 |---|---|---|
 | `DER.png`, `DER.pdf`, `DER.html` | DER visual com as 10 entidades, os 10 relacionamentos e cardinalidade mínima e máxima nas duas pontas | 01 |
-| `modelo-logico.png`, `modelo-logico.pdf`, `modelo-logico.html` | Modelo lógico em caixas de tabela, com PK, FK, chaves compostas e notação pé de galinha | 02 |
+| `modelo-logico.png`, `modelo-logico.pdf`, `modelo-logico.html` | Modelo lógico em caixas de tabela, com PK, FK, chaves compostas, marca de valor único (U) e de coluna que aceita nulo (*), notação pé de galinha | 02 |
 | `normalizacao.md` | Revisão de 1FN, 2FN e 3FN, decisões e limitações declaradas | 02 |
 | `evidencias/01-criacao-banco-vazio.txt` | Execução real de `sql/01-criacao.sql` em banco vazio | 03 |
 | `../../sql/01-criacao.sql` | DDL definitivo, 10 tabelas InnoDB em utf8mb4, sem CREATE DATABASE, USE, DROP ou dados | 03 |
